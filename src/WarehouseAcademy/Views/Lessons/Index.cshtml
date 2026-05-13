@@ -1,0 +1,21 @@
+@model IEnumerable<WAschool.Models.Lesson>
+@{
+    ViewData["Title"] = "Lessons";
+}
+
+<h2 class="mb-4">Lessons</h2>
+<div class="row g-3">
+    @foreach (var lesson in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">@lesson.Title</h5>
+                    <p class="card-text">@lesson.Description</p>
+                    <a class="btn btn-outline-primary mt-auto" asp-action="Details" asp-route-id="@lesson.Id">View Details</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+

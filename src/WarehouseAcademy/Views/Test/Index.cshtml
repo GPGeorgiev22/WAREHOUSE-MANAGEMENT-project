@@ -1,0 +1,36 @@
+@model WAschool.ViewModels.TestPageViewModel
+@{
+    ViewData["Title"] = "Tests";
+}
+
+<h2 class="mb-3">Generated Test</h2>
+@if (TempData["ErrorMessage"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+<div class="alert alert-info">Total Points: <strong>@Model.TotalPoints</strong></div>
+
+<form asp-action="Submit" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="TestId" value="@Model.TestId" />
+
+    @for (var i = 0; i < Model.Questions.Count; i++)
+    {
+        var question = Model.Questions[i];
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h6>Q@(i + 1). @question.Title</h6>
+                <p class="text-muted mb-2">Difficulty: @question.Difficulty | Points: @question.Points</p>
+
+                <div class="form-check"><input class="form-check-input" type="radio" name="Answers[@question.QuestionId]" value="A" required><label class="form-check-label">@question.OptionA</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="Answers[@question.QuestionId]" value="B" required><label class="form-check-label">@question.OptionB</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="Answers[@question.QuestionId]" value="C" required><label class="form-check-label">@question.OptionC</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="Answers[@question.QuestionId]" value="D" required><label class="form-check-label">@question.OptionD</label></div>
+            </div>
+        </div>
+    }
+
+    <button type="submit" class="btn btn-success">Submit Test</button>
+</form>
+

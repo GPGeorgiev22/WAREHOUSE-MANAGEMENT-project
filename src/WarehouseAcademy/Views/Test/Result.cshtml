@@ -1,0 +1,17 @@
+@model WAschool.ViewModels.TestResultViewModel
+@{
+    ViewData["Title"] = "Result";
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2>Result Summary</h2>
+        <p><strong>Student:</strong> @Model.StudentName</p>
+        <p><strong>Correct Answers:</strong> @Model.CorrectAnswers</p>
+        <p><strong>Wrong Answers:</strong> @Model.WrongAnswers</p>
+        <p><strong>Final Score:</strong> @Model.EarnedPoints / @Model.TotalPoints (@Model.Percentage%)</p>
+        <p><strong>Final Grade:</strong> @Model.Grade</p>
+        <a asp-action="Index" class="btn btn-primary">Generate New Test</a>
+    </div>
+</div>
+

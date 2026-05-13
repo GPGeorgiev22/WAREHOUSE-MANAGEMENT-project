@@ -1,0 +1,35 @@
+@model WAschool.ViewModels.StatisticsViewModel
+@{
+    ViewData["Title"] = "Statistics";
+}
+
+<h2 class="mb-4">Statistics Dashboard</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card shadow-sm"><div class="card-body"><h6>Highest Score</h6><p class="fs-4 mb-0">@Model.HighestScore%</p></div></div></div>
+    <div class="col-md-4"><div class="card shadow-sm"><div class="card-body"><h6>Lowest Score</h6><p class="fs-4 mb-0">@Model.LowestScore%</p></div></div></div>
+    <div class="col-md-4"><div class="card shadow-sm"><div class="card-body"><h6>Average Grade</h6><p class="fs-4 mb-0">@Model.AverageGrade</p></div></div></div>
+    <div class="col-md-6"><div class="card shadow-sm"><div class="card-body"><h6>Total Completed Tests</h6><p class="fs-4 mb-0">@Model.TotalCompletedTests</p></div></div></div>
+    <div class="col-md-6"><div class="card shadow-sm"><div class="card-body"><h6>Overall Success Rate</h6><p class="fs-4 mb-0">@Model.SuccessRate%</p></div></div></div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5>Success Rate by Category</h5>
+        <table class="table table-hover">
+            <thead>
+                <tr><th>Category</th><th>Success Rate</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.CategorySuccessRates)
+                {
+                    <tr>
+                        <td>@item.CategoryName</td>
+                        <td>@item.SuccessRate%</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
